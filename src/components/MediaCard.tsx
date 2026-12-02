@@ -113,11 +113,22 @@ export default function MediaCard({ item }: MediaCardProps) {
           )}
         </div>
 
-        {/* Quick Actions Overlay (Always visible on mobile/touch, hover-triggered on desktop) */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-2.5 sm:p-3 z-20">
-          <div className="space-y-1.5">
-            <h4 className="text-sm font-bold text-white line-clamp-1">{item.title}</h4>
-            <p className="text-[11px] text-slate-300 line-clamp-2 leading-snug hidden sm:block">{item.description}</p>
+        {/* Quick Actions Overlay (Appears on hover/touch) */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-2.5 sm:p-3 z-20 overflow-hidden max-h-full">
+          <div className="space-y-1.5 overflow-hidden">
+            <h4 className="text-xs sm:text-sm font-bold text-white line-clamp-1">{item.title}</h4>
+            <p
+              className="text-[11px] text-slate-300 leading-snug line-clamp-2 overflow-hidden hidden sm:block"
+              style={{
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                maxHeight: '2.6rem',
+              }}
+            >
+              {item.description}
+            </p>
             
             <div className="flex items-center gap-1.5 pt-1">
               {/* Play / Details Button */}
@@ -127,7 +138,7 @@ export default function MediaCard({ item }: MediaCardProps) {
                   className="flex-1 flex items-center justify-center gap-1 bg-red-600 hover:bg-red-500 text-white font-bold py-1.5 px-2 rounded-xl text-xs shadow-md shadow-red-600/40 hover:scale-105 transition-all cursor-pointer"
                   title="Play & View Details"
                 >
-                  <Play className="w-3 h-3 fill-white" />
+                  <Play className="w-3 h-3 fill-white shrink-0" />
                   <span>Play</span>
                 </button>
               ) : (
@@ -136,7 +147,7 @@ export default function MediaCard({ item }: MediaCardProps) {
                   className="flex-1 flex items-center justify-center gap-1 bg-amber-500/90 hover:bg-amber-400 text-slate-950 font-bold py-1.5 px-2 rounded-xl text-xs shadow-md shadow-amber-500/30 hover:scale-105 transition-all cursor-pointer"
                   title="View Movie Details"
                 >
-                  <Calendar className="w-3 h-3" />
+                  <Calendar className="w-3 h-3 shrink-0" />
                   <span>Details</span>
                 </button>
               )}
@@ -144,7 +155,7 @@ export default function MediaCard({ item }: MediaCardProps) {
               {/* Watchlist Toggle Button */}
               <button
                 onClick={handleWatchlistClick}
-                className={`p-2 rounded-xl border text-xs transition-all hover:scale-105 cursor-pointer ${
+                className={`p-2 rounded-xl border text-xs transition-all hover:scale-105 cursor-pointer shrink-0 ${
                   inWatchlist && !itemIsWatched
                     ? 'bg-red-600/80 border-red-500 text-white'
                     : 'bg-black/60 border-white/20 text-white hover:bg-white/20'
@@ -158,7 +169,7 @@ export default function MediaCard({ item }: MediaCardProps) {
               {!isUnreleased && (
                 <button
                   onClick={handleWatchedClick}
-                  className={`p-2 rounded-xl border text-xs transition-all hover:scale-105 cursor-pointer ${
+                  className={`p-2 rounded-xl border text-xs transition-all hover:scale-105 cursor-pointer shrink-0 ${
                     itemIsWatched
                       ? 'bg-emerald-600 border-emerald-400 text-white shadow-md shadow-emerald-600/40'
                       : 'bg-black/60 border-white/20 text-slate-300 hover:text-white hover:bg-white/20'

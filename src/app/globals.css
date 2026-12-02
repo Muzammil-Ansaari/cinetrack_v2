@@ -42,6 +42,26 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Line clamp utility fallbacks for Tailwind v4 */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
 /* Hide scrollbar for clean horizontal rails */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

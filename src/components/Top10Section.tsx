@@ -131,30 +131,41 @@ export default function Top10Section({ items, title = 'Top 10 New Releases' }: T
                   <span>{item.rating.toFixed(1)}</span>
                 </div>
 
-                {/* Action Overlay (Always visible on mobile/touch, hover-triggered on desktop) */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                {/* Action Overlay (Appears on hover/touch) */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 overflow-hidden max-h-full">
                   <h4 className="text-sm font-bold text-white line-clamp-1 select-none">{item.title}</h4>
                   <p className="text-[11px] font-semibold text-amber-400 mb-1 flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-amber-400" />
+                    <Calendar className="w-3 h-3 text-amber-400 shrink-0" />
                     <span>{formattedDate}</span>
                   </p>
-                  <p className="text-[11px] text-slate-300 line-clamp-2 mb-2 select-none">{item.description}</p>
+                  <p
+                    className="text-[11px] text-slate-300 line-clamp-2 mb-2 select-none overflow-hidden hidden sm:block"
+                    style={{
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                      maxHeight: '2.6rem',
+                    }}
+                  >
+                    {item.description}
+                  </p>
                   
                   <div className="flex items-center gap-2">
                     {/* Play Button */}
                     <button
                       onClick={handlePlayClick}
-                      className="flex-1 flex items-center justify-center gap-1.5 bg-red-600 hover:bg-red-500 text-white font-bold py-2 rounded-xl text-xs shadow-md shadow-red-600/30 hover:scale-105 transition-all"
+                      className="flex-1 flex items-center justify-center gap-1.5 bg-red-600 hover:bg-red-500 text-white font-bold py-2 rounded-xl text-xs shadow-md shadow-red-600/30 hover:scale-105 transition-all cursor-pointer"
                       title="Play & View Details"
                     >
-                      <Play className="w-3.5 h-3.5 fill-white" />
+                      <Play className="w-3.5 h-3.5 fill-white shrink-0" />
                       <span>Play</span>
                     </button>
 
                     {/* Watchlist Toggle Button */}
                     <button
                       onClick={handleWatchlistClick}
-                      className={`p-2 rounded-xl border text-xs transition-all hover:scale-105 ${
+                      className={`p-2 rounded-xl border text-xs transition-all hover:scale-105 cursor-pointer shrink-0 ${
                         inWatchlist ? 'bg-emerald-600/40 border-emerald-500 text-emerald-300' : 'bg-white/10 border-white/20 text-white'
                       }`}
                       title={inWatchlist ? 'Remove from Watchlist' : 'Add to Watchlist'}
