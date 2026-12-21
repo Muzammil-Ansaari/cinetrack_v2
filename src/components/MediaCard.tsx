@@ -113,8 +113,8 @@ export default function MediaCard({ item }: MediaCardProps) {
           )}
         </div>
 
-        {/* Quick Actions Overlay (Appears on hover/touch) */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-2.5 sm:p-3 z-20 overflow-hidden max-h-full">
+        {/* Quick Actions Overlay (Always visible on mobile/touch, hover-triggered on desktop) */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-2.5 sm:p-3 z-20 overflow-hidden max-h-full">
           <div className="space-y-1.5 overflow-hidden">
             <h4 className="text-xs sm:text-sm font-bold text-white line-clamp-1">{item.title}</h4>
             <p
